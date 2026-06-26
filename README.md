@@ -1,7 +1,7 @@
 # tomcat-hobby
 
 자작 JVM(`jvm-hobby`) 위에서 도는 **자작 서블릿 컨테이너 / 웹 서버**.
-최종 목표: **자작 커널 → 자작 JVM → 이 톰캣 → 웹앱 → 자작 DB** 의 수직 통합.
+최종 목표: **자작 커널 -> 자작 JVM -> 이 톰캣 -> 웹앱 -> 자작 DB** 의 수직 통합.
 
 ---
 
@@ -12,13 +12,13 @@
 > **톰캣 = 소켓 + HTTP 파서 + 스레드 풀 + 서블릿 추상화.**
 > 그 위의 웹앱은 "서블릿"으로 작성되어 컨테이너가 호출해준다.
 
-이 저장소의 코드는 **`.java`로 작성** → 실제 `javac`로 컴파일 → **`jvm-hobby`(자작 JVM)가 실행**한다.
+이 저장소의 코드는 **`.java`로 작성** -> 실제 `javac`로 컴파일 -> **`jvm-hobby`(자작 JVM)가 실행**한다.
 즉 톰캣 자체가 우리 JVM의 첫 대형 "실사용 애플리케이션"이자 통합 테스트다.
 
 ```
    HTTP 요청 (브라우저 / curl)
         │  TCP
-        ▼
+        v
   ┌───────────────────────────────────────┐
   │  tomcat-hobby (.java)                  │
   │   · ServerSocket accept 루프            │
@@ -29,7 +29,7 @@
                   │ 호출
         웹앱 서블릿 (.java)
                   │ 자작 "JDBC"(native)
-                  ▼
+                  v
             자작 DB (C)
   ─────────────── 전부 ───────────────
          자작 JVM (C) 위에서 실행
@@ -63,7 +63,7 @@
 - **HTTP 응답 빌더** (status line, 헤더, body)
 - **스레드 풀** (요청 동시 처리)
 - **서블릿 추상화** — `Servlet` 인터페이스(`service(req, res)`), `HttpServletRequest/Response`
-- **라우팅/디스패처** (URL 경로 → 서블릿 매핑)
+- **라우팅/디스패처** (URL 경로 -> 서블릿 매핑)
 - 정적 파일 서빙(최소)
 - 데모 웹앱: 자작 DB와 연동된 간단한 CRUD (목록/조회/작성/수정/삭제)
 
@@ -81,17 +81,17 @@
 
 ```
 tomcat-hobby/
-├── README.md            ← 이 파일
+├── README.md            <- 이 파일
 ├── ROADMAP.md
-├── build.sh             ← javac로 컴파일 + jvm-hobby로 실행
+├── build.sh             <- javac로 컴파일 + jvm-hobby로 실행
 ├── src/
-│   ├── server/          ← ServerSocket 루프, 커넥션 핸들러
-│   ├── http/            ← HttpRequest, HttpResponse, 파서
-│   ├── servlet/         ← Servlet 인터페이스, 컨테이너, 디스패처
-│   ├── pool/            ← 스레드 풀
-│   └── db/              ← 자작 DB 연동(자작 "JDBC" 래퍼)
+│   ├── server/          <- ServerSocket 루프, 커넥션 핸들러
+│   ├── http/            <- HttpRequest, HttpResponse, 파서
+│   ├── servlet/         <- Servlet 인터페이스, 컨테이너, 디스패처
+│   ├── pool/            <- 스레드 풀
+│   └── db/              <- 자작 DB 연동(자작 "JDBC" 래퍼)
 └── webapp/
-    └── app/             ← 데모 웹앱 서블릿 + HTML
+    └── app/             <- 데모 웹앱 서블릿 + HTML
 ```
 
 ---
@@ -99,7 +99,7 @@ tomcat-hobby/
 ## 5. 참고 자료
 
 - *HTTP/1.1* — RFC 7230~7235 (요청/응답 문법의 1차 출처)
-- 실제 Tomcat 아키텍처 개념: Connector(소켓/HTTP) ↔ Container(서블릿) 분리 구조만 차용
+- 실제 Tomcat 아키텍처 개념: Connector(소켓/HTTP) <-> Container(서블릿) 분리 구조만 차용
 - 서블릿 모델: `service(request, response)` 한 메서드가 본질
 
 ---
