@@ -1,0 +1,10 @@
+# 빌드 산출물
+*.class
+build/
+out/
+
+# Claude Code 로컬 설정
+.claude/
+
+# OS
+.DS_Store
